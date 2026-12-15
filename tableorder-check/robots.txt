@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dongkeuny80.github.io/tableorder-check/sitemap.xml

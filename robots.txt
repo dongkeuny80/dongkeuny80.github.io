@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://dongkeuny80.github.io/sitemap.xml
 Sitemap: https://dongkeuny80.github.io/Studio9/sitemap.xml
+Sitemap: https://dongkeuny80.github.io/tableorder-check/sitemap.xml
+Sitemap: https://dongkeuny80.github.io/security-check/sitemap.xml

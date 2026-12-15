@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dongkeuny80.github.io/security-check/sitemap.xml
