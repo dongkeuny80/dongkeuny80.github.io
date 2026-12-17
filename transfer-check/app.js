@@ -51,6 +51,8 @@ if(typeof document!=='undefined'){
   const s=summarize(items), content=[['서면 확인 청구액 소계',s.known?amount(s.billed):'미확인'],['확정 부담액 소계',s.allocated?amount(s.seller+s.buyer):'미확인'],['양도인 / 양수인',s.allocated?amount(s.seller)+' / '+amount(s.buyer):'미확인'],['비용 확인 대기',s.waiting+'건']];
   $('totals').replaceChildren(...content.map(([label,value])=>{const n=document.createElement('div'), b=document.createElement('strong');n.className='stat';n.append(label);b.textContent=value;n.append(b);return n;}));
   $('issues').replaceChildren(...(s.active?s.issues:['선택한 항목이 없습니다. 업체나 양도인에게 물을 장비를 골라주세요.']).map(x=>{const li=document.createElement('li');li.textContent=x;return li;}));
+  $('reconcile').hidden=s.active<2;
+  if(s.active<2){$('example-content').hidden=true;$('example-toggle').setAttribute('aria-expanded','false');$('example-toggle').textContent='잔금 대조표 예시 보기';}
   if(lastMode) output(lastMode);
  }
  root.addEventListener('input',(ev)=>{
@@ -63,11 +65,24 @@ if(typeof document!=='undefined'){
   const selected=items.filter(r=>r.used&&r.status!=='na');
   const lines=selected.map(r=>'• '+r.name+(r.vendor?' ('+r.vendor+')':'')+': '+prompts[r.status]+(r.note?' 확인할 내용: '+r.note:''));
   const ask=['매장 양도양수 전에 아래 계약의 업체 서면 확인을 부탁드립니다.',...lines,'실제 청구 대상·금액·처리기한과 양도인/양수인 간 부담은 별도로 확인하겠습니다.'];
-  const draft=['[권리금 계약 협의용 · 서면 확인과 합의 후 기재]',...selected.map(r=>'• '+r.name+': 처리 방식 '+(r.status==='unknown'?'[확인 대기]':statuses[r.status]+'(검토 중)')+' / 비용 항목 '+(r.fee||'[확인 대기]')+' / '+(r.group.trim()?'묶음 청구 [청구서 단위 확인 후 작성]':r.documented&&((won(r.amount)===0)||(r.agreed&&r.payer!=='unset'&&r.billed!=='unset'&&summarize([r]).allocated))?'부담 금액 '+amount(won(r.amount))+(won(r.amount)>0?' · '+party[r.payer]:''):'부담자·금액 [증빙·합의 확인 후 작성]')+' / 처리기한 '+(r.due||'[확인 대기]')),'업체 서면 확인 전인 항목은 잔금 전에 다시 확인하고 처리 방법을 별도 서면 합의합니다. 이 초안은 업체 승인이나 법률 검토를 대신하지 않습니다.'];
+  const draftCost=(r)=>{
+   if(r.group.trim())return '묶음 청구 [청구서 단위 확인 후 작성]';
+   const row=summarize([r]), n=won(r.amount);
+   if(!row.allocated)return '부담자·금액 [증빙·합의 확인 후 작성]';
+   if(n===0)return '업체 서면 확인 청구액 '+amount(0);
+   return '업체 청구 '+party[r.billed]+' '+amount(n)+' · 당사자 합의 양도인 '+amount(row.seller)+' / 양수인 '+amount(row.buyer);
+  };
+  const draft=['[권리금 계약 협의용 · 서면 확인과 합의 후 기재]',...selected.map(r=>'• '+r.name+': 처리 방식 '+(r.status==='unknown'?'[확인 대기]':statuses[r.status]+'(검토 중)')+' / 비용 항목 '+(r.fee||'[확인 대기]')+' / '+draftCost(r)+' / 처리기한 '+(r.due||'[확인 대기]')),'업체 서면 확인 전인 항목은 잔금 전에 다시 확인하고 처리 방법을 별도 서면 합의합니다. 이 초안은 업체 승인이나 법률 검토를 대신하지 않습니다.'];
   $('output-title').textContent=mode==='ask'?'양도인·업체 문의 문구':'권리금 특약 협의 초안';
   $('message').value=selected.length?(mode==='ask'?ask:draft).join('\n'):'먼저 확인할 장비를 하나 이상 선택해 주세요.';
   $('copy').disabled=!selected.length;
  }
+ $('example-toggle').addEventListener('click',()=>{
+  const section=$('example-content'),button=$('example-toggle');
+  section.hidden=!section.hidden;
+  button.setAttribute('aria-expanded',String(!section.hidden));
+  button.textContent=section.hidden?'잔금 대조표 예시 보기':'잔금 대조표 예시 닫기';
+ });
  $('ask').addEventListener('click',()=>output('ask'));
  $('draft').addEventListener('click',()=>output('draft'));
  $('copy').addEventListener('click',async()=>{
