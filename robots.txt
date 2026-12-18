@@ -6,3 +6,4 @@ Sitemap: https://dongkeuny80.github.io/Studio9/sitemap.xml
 Sitemap: https://dongkeuny80.github.io/tableorder-check/sitemap.xml
 Sitemap: https://dongkeuny80.github.io/security-check/sitemap.xml
 Sitemap: https://dongkeuny80.github.io/transfer-check/sitemap.xml
+Sitemap: https://dongkeuny80.github.io/delivery-check/sitemap.xml
