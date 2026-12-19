@@ -6,3 +6,7 @@
 .tool-related a{display:flex;align-items:center;min-height:44px;padding:8px 10px;color:#123458;background:#edf3fa;border-radius:8px;overflow-wrap:anywhere}
 .tool-footer{font-size:.9rem;color:#405268;padding:4px 4px 12px;overflow-wrap:anywhere}
 .tool-faq summary:focus-visible,.tool-related a:focus-visible{outline:2px solid #17477c;outline-offset:2px}
+.jump-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;padding:10px;border-radius:6px;background:#164779;color:#fff;font-weight:700;text-decoration:none}
+.jump-link:hover{background:#123a63}
+.jump-link:focus-visible{outline:2px solid #17477c;outline-offset:3px}
+#review-result{scroll-margin-top:12px}

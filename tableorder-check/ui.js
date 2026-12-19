@@ -1,6 +1,7 @@
 const $=id=>document.getElementById(id), form=$('form'), rows=$('rows');
 const won=n=>n===null?'미확인':n.toLocaleString('ko-KR')+'원';
 function render(){
+ $('copied').textContent='';
  const data=Object.fromEntries(new FormData(form));data.rows=[...rows.children].map(row=>Object.fromEntries([...row.querySelectorAll('[data-key]')].map(field=>[field.dataset.key,field.value])));
  $('question').value='해지 기준일과 업체 제시액에 포함된 항목, 별도로 청구할 금액·청구처·납부일을 서면으로 알려주세요. '+(data.bundled==='yes'?'일체형이라면 기기와 서비스의 금액을 나눌 수 없는지, 기기 잔금이 따로 청구되는지만 확인 부탁드립니다. ':'서비스 위약금, 기기 잔금, 철거·회수비, 부가세가 각각 포함되는지 알려주세요. ')+'대당 금액은 수량과 합계도 알려주시고, 반환금은 같은 청구서에서 차감되는지 별도 반환인지와 예정일을 알려주세요.';
  const result=calculate(data), totals=$('totals');totals.replaceChildren();
@@ -32,5 +33,5 @@ form.addEventListener('input',render);form.addEventListener('change',render);for
 function fill(d={}){form.reset();rows.replaceChildren();for(const [k,v] of Object.entries(d))if(k!=='rows')form.elements.namedItem(k).value=v;(d.rows||[{}]).forEach(addRow);render()}
 $('add').onclick=()=>{addRow();rows.lastElementChild.querySelector('input').focus()};
 $('reset').onclick=()=>fill();for(const button of document.querySelectorAll('[data-example]'))button.onclick=()=>fill(examples[Number(button.dataset.example)]);
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('question').value);$('copied').textContent='복사했습니다.'}catch{$('question').focus();$('question').select();$('question').setSelectionRange(0,$('question').value.length);$('copied').textContent='문구를 선택했습니다. 기기의 복사 메뉴를 눌러 주세요.'}};
+$('copy').onclick=async()=>{const s=$('copied');try{await navigator.clipboard.writeText($('question').value);s.dataset.state='ok';s.textContent='복사했어요. 붙여넣을 곳에 그대로 붙여 주세요.'}catch{$('question').focus();$('question').select();$('question').setSelectionRange(0,$('question').value.length);s.dataset.state='fail';s.textContent='자동 복사가 안 됐어요. 선택된 문구를 길게 눌러 직접 복사해 주세요.'}};
 fill();

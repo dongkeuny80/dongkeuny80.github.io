@@ -23,7 +23,7 @@
 <div class="fields">
 <label>어떤 금액인가요?
 <select name="basis"><option value="unknown">선택해 주세요</option><option value="single">한 주문의 최종 정산액</option><option value="other">합산 입금액 또는 입금예정액</option></select></label>
-<label>최종 정산액 <input name="settled" inputmode="text" placeholder="예: 17,000" maxlength="18" aria-describedby="settled-help"><small id="settled-help">정산내역에서 이 주문에 최종 반영된 금액을 옮겨 적으세요. 음수는 빼기 기호(-)를 붙여 주세요.</small></label>
+<label>최종 정산액 <input name="settled" inputmode="text" placeholder="예: 17,000" maxlength="18" aria-describedby="settled-help"><small id="settled-help">여러 주문을 합친 입금액 말고, <strong>한 주문의 확정 정산액만</strong> 적어 주세요. 예: 정산내역에서 이 주문에 최종 반영된 17,000원. 음수는 -1,500처럼 빼기 기호(-)를 붙여요.</small></label>
 <label>식재료·포장비 합계 <input name="cost" inputmode="numeric" placeholder="예: 9,000" maxlength="18" aria-describedby="cost-help"><small id="cost-help">이 주문에 쓴 식재료비와 포장비를 합쳐 적으세요. 모르면 0 대신 비워두세요.</small></label>
 </div>
 <label id="nonpositive" class="confirm" hidden><input type="checkbox" name="confirmed">0원 또는 음수가 이 주문의 최종 정산액이 맞아요.</label>

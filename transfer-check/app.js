@@ -48,8 +48,15 @@ if(typeof document!=='undefined'){
   for(const t of d.querySelectorAll('[data-key]')){const k=t.dataset.key;if(t.type==='checkbox')t.checked=r[k];else if(t!==document.activeElement||r.status==='na')t.value=r[k];}
  }
  function draw(){
-  const s=summarize(items), content=[['서면 확인 청구액 소계',s.known?amount(s.billed):'미확인'],['확정 부담액 소계',s.allocated?amount(s.seller+s.buyer):'미확인'],['양도인 / 양수인',s.allocated?amount(s.seller)+' / '+amount(s.buyer):'미확인'],['비용 확인 대기',s.waiting+'건']];
-  $('totals').replaceChildren(...content.map(([label,value])=>{const n=document.createElement('div'), b=document.createElement('strong');n.className='stat';n.append(label);b.textContent=value;n.append(b);return n;}));
+  const s=summarize(items);
+  const stat=(cls,label,value,sub)=>{const n=document.createElement('div'),b=document.createElement('strong');n.className='stat '+cls;n.append(label);b.textContent=value;n.append(b);if(sub){const p=document.createElement('span');p.className='stat-sub';p.textContent=sub;n.append(p);}return n;};
+  const billedLabel=document.createElement('span');billedLabel.className='stat-label';billedLabel.textContent='업체가 청구할 금액';
+  const shareLabel=document.createElement('span');shareLabel.className='stat-label';shareLabel.append('두 사람이 나눠 낼 금액 ');const tag=document.createElement('span');tag.className='stat-tag';tag.textContent='당사자 부담';shareLabel.append(tag);
+  $('totals').replaceChildren(
+   stat('stat-main',billedLabel,s.known?amount(s.billed):'미확인',s.known?'업체 서면으로 확인된 청구액':'업체 서면 확인 대기'),
+   stat('stat-main',shareLabel,s.allocated?amount(s.seller+s.buyer):'미확인',s.allocated?'양도인 '+amount(s.seller)+' · 양수인 '+amount(s.buyer):'부담 합의 확인 대기'),
+   stat('stat-meta','비용 확인 대기',s.waiting+'건')
+  );
   $('issues').replaceChildren(...(s.active?s.issues:['선택한 항목이 없습니다. 업체나 양도인에게 물을 장비를 골라주세요.']).map(x=>{const li=document.createElement('li');li.textContent=x;return li;}));
   $('reconcile').hidden=s.active<2;
   if(s.active<2){$('example-content').hidden=true;$('example-toggle').setAttribute('aria-expanded','false');$('example-toggle').textContent='잔금 대조표 예시 보기';}
